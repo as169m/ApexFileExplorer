@@ -1,0 +1,2549 @@
+# Apex File Explorer – Advanced Android File & Storage Manager
+
+## 1. Project objective
+
+Act as a Senior Android Developer, Kotlin Architect, File System Engineer, Cybersecurity Specialist and Professional UI/UX Designer.
+
+Build a complete, production-ready native Android file management application named **Apex File Explorer**.
+
+Combine functional inspiration from:
+
+- Solid Explorer
+- MiXplorer
+- Total Commander
+- X-plore File Manager
+- Files by Google
+- Windows File Explorer
+- Directory Opus
+- Linux Midnight Commander
+- Visual Studio Code
+
+The application must provide real file management functionality rather than simulated interfaces.
+
+Core objectives:
+
+- Complete file and folder management
+- Internal and external storage navigation
+- Dual-pane file explorer
+- Multi-tab navigation
+- Advanced file search
+- Storage space analysis
+- Duplicate file detection
+- Large file identification
+- Archive compression and extraction
+- Network file management
+- Secure encrypted file vault
+- Built-in document and media viewers
+- Source code and text editor
+- Developer utilities
+- File transfer management
+- Folder comparison and synchronization
+- Automated file organization
+- Custom themes and layouts
+- Offline-first functionality
+- No advertisements
+- No mandatory backend
+
+## 2. Technology stack
+
+Use:
+
+- Language: Kotlin
+- UI Framework: Jetpack Compose
+- Design System: Material Design 3
+- Architecture: Clean Architecture + MVVM
+- Dependency Injection: Hilt
+- Local Database: Room SQLite
+- Preferences: Jetpack DataStore
+- Navigation: Navigation Compose
+- Asynchronous Processing: Kotlin Coroutines and Flow
+- Background Operations: WorkManager and appropriate foreground services or user-initiated transfer mechanisms
+- File Access: Storage Access Framework, MediaStore and authorized direct filesystem access
+- File Sharing: Android FileProvider and content URI grants
+- Image Loading: Coil
+- Media Playback: AndroidX Media3
+- PDF Rendering: Android PdfRenderer
+- Archive Management: Apache Commons Compress, Zip4j and compatible maintained libraries
+- Network Requests: OkHttp
+- SMB Support: Maintained SMB2/SMB3-compatible library
+- SFTP Support: Maintained SSH/SFTP library
+- WebDAV Support: Compatible WebDAV client
+- Encryption: AES-256-GCM
+- Secure Key Management: Android Keystore
+- Authentication: Android BiometricPrompt
+- Testing: JUnit, MockK and Compose UI Testing
+- Build System: Gradle Kotlin DSL
+- Minimum SDK: Android 10, API 29
+- Target SDK: Latest stable Google Play-compatible SDK
+
+Use maintained and mutually compatible dependencies.
+
+Do not require PHP, MySQL, Firebase or external services for core file management functionality.
+
+## 3. Android storage access architecture
+
+Implement a centralized StorageAccessManager.
+
+Support:
+
+- Internal shared storage
+- Application-specific storage
+- Authorized external storage
+- SD cards
+- USB OTG storage
+- Downloads
+- Documents
+- Music
+- Pictures
+- Movies
+- User-selected folders
+- Network storage
+- Virtual archive directories
+- Encrypted vault storage
+
+Support Android version-specific storage permissions.
+
+Implement:
+
+- Storage Access Framework directory selection
+- Persistable URI permissions
+- MediaStore integration
+- DocumentFile or equivalent document provider operations
+- Direct filesystem access where permitted
+- All Files Access where justified and authorized
+
+Since file management is the core application purpose, evaluate MANAGE_EXTERNAL_STORAGE eligibility and Google Play requirements.
+
+Provide a functional restricted-access mode when All Files Access is unavailable.
+
+Do not:
+
+- Bypass Android scoped storage.
+- Access another application's private data without legitimate authorization.
+- Claim unrestricted access to Android/data or Android/obb.
+- Use hidden Android APIs.
+- Abuse Accessibility Services.
+- Require root access for normal functionality.
+
+Create a storage capability matrix for every supported Android version.
+
+## 4. First launch and onboarding
+
+Create a premium onboarding experience.
+
+Include:
+
+1. Welcome screen.
+2. Introduction to file management.
+3. Storage access configuration.
+4. Select accessible directories.
+5. Configure default file explorer layout.
+6. Select default theme.
+7. Configure hidden file visibility.
+8. Configure recycle bin.
+9. Optional biometric protection.
+10. Finish setup.
+
+Allow optional steps to be skipped.
+
+Explain why each permission is required.
+
+Provide a permission management screen for reviewing and revoking access.
+
+## 5. Main dashboard
+
+Create a modern storage management dashboard.
+
+Display:
+
+- Internal storage usage
+- SD card usage
+- USB storage usage
+- Available space
+- Total files
+- Total folders
+- Recently accessed files
+- Recently downloaded files
+- Recently modified files
+- Favorite folders
+- Large files
+- Duplicate files
+- Recycle bin usage
+- Network locations
+- Active file transfers
+
+Quick access categories:
+
+- Images
+- Videos
+- Music
+- Documents
+- Downloads
+- APK files
+- Archives
+- Source code
+- E-books
+- Fonts
+- Other files
+
+Provide configurable navigation:
+
+- Home
+- Explorer
+- Search
+- Storage
+- Tools
+
+Include shortcuts for:
+
+- New folder
+- New file
+- Scan storage
+- Connect to server
+- Open secure vault
+- Clipboard
+- Recent locations
+
+## 6. Complete file and folder management
+
+Implement actual file operations:
+
+- Open
+- Create
+- Copy
+- Cut
+- Paste
+- Move
+- Rename
+- Delete
+- Restore
+- Duplicate
+- Share
+- Select all
+- Invert selection
+- Multi-select
+- Create shortcut
+- Add to favorites
+- View properties
+- Open with another application
+- Compress
+- Extract
+- Calculate checksum
+- Compare files
+- Copy file path or URI
+
+Support operations on individual files, multiple files and complete directories.
+
+Display:
+
+- File name
+- File extension
+- File size
+- File type
+- Last modified date
+- Creation date where available
+- Folder item count
+- Thumbnail
+- Hidden file indicator
+- Read/write capability
+- Transfer status
+
+Handle permission errors, unavailable storage and unsupported operations gracefully.
+
+## 7. Multi-tab file explorer
+
+Implement browser-style file explorer tabs.
+
+Features:
+
+- Open multiple folders simultaneously
+- Create new tab
+- Close tab
+- Duplicate tab
+- Rename tab
+- Pin tab
+- Reorder tabs
+- Restore closed tab
+- Close other tabs
+- Close all tabs
+- Save tab session
+- Restore tabs after application restart
+
+Each tab must maintain its own:
+
+- Current directory
+- Navigation history
+- Scroll position
+- Selected files
+- Sorting preference
+- View mode
+- Search query
+
+Allow users to open local folders, network locations, archives and vault locations in separate tabs.
+
+Provide configurable tab limits based on device memory.
+
+## 8. Dual-pane file explorer
+
+Create a professional dual-pane file management interface.
+
+Support:
+
+- Horizontal split
+- Vertical split
+- Adjustable divider
+- Independent folder navigation
+- Independent sorting
+- Independent view modes
+- Swap panels
+- Synchronize navigation
+- Compare directories
+- Copy between panels
+- Move between panels
+- Drag and drop where supported
+- Select files independently
+
+Example:
+
+    LEFT PANEL                 RIGHT PANEL
+    Internal Storage           SD Card
+    /Downloads/                /Backup/
+
+    report.pdf                 Documents/
+    project.zip                Photos/
+    application.apk            Projects/
+
+    [Copy →] [Move →] [← Copy] [← Move]
+
+Optimize dual-pane navigation for phones, tablets, landscape mode and foldable devices.
+
+## 9. File explorer navigation
+
+Provide:
+
+- Breadcrumb navigation
+- Back and forward navigation
+- Parent directory navigation
+- Root storage navigation
+- Navigation history
+- Recently visited folders
+- Favorite locations
+- Editable path bar
+- Go to directory
+- Open authorized content URI
+- Quick storage switching
+- Folder tree navigation
+- Expandable directory hierarchy
+
+Allow users to copy and share authorized paths.
+
+For document providers that do not expose real filesystem paths, display meaningful location names and content URIs instead of inventing paths.
+
+## 10. File display modes
+
+Provide multiple file explorer layouts:
+
+- Detailed list
+- Compact list
+- Small icon grid
+- Medium icon grid
+- Large icon grid
+- Thumbnail gallery
+- Folder tree
+- Windows Explorer-inspired layout
+- Linux terminal-inspired layout
+- Midnight Commander-inspired dual-pane layout
+- Developer workspace layout
+
+Allow customization of:
+
+- Icon size
+- Thumbnail size
+- Row height
+- Font size
+- File details
+- Folder colors
+- Grid column count
+- Visible metadata columns
+
+Support sorting by:
+
+- Natural filename order
+- Alphabetical order
+- File size
+- File type
+- Extension
+- Date modified
+- Date created where available
+- Date accessed where available
+- Custom order
+
+Support folders-first and files-first preferences.
+
+## 11. Advanced file transfer engine
+
+Implement a centralized FileOperationManager.
+
+Support:
+
+- File copy
+- File move
+- Recursive folder copy
+- Recursive folder move
+- Multiple simultaneous operations
+- Sequential operation queue
+- Pause and resume where supported
+- Cancel operation
+- Retry failed operation
+- Background transfers
+- Transfer notifications
+
+Display:
+
+- Current file
+- Files completed
+- Total files
+- Bytes transferred
+- Total bytes
+- Transfer speed
+- Estimated remaining time
+- Overall progress
+- Failed files
+- Operation destination
+
+Implement configurable transfer concurrency.
+
+For cross-storage moves:
+
+1. Copy the source file.
+2. Verify the destination.
+3. Confirm successful completion.
+4. Delete the source only after successful verification.
+
+Never delete source files when the destination copy is incomplete.
+
+Handle interrupted operations and process recreation safely.
+
+## 12. File conflict resolution
+
+When a destination file already exists, provide:
+
+- Replace
+- Skip
+- Keep both
+- Rename incoming file
+- Replace only if newer
+- Replace only if larger
+- Compare files
+- Apply decision to all conflicts
+
+Display source and destination information:
+
+- File name
+- Size
+- Modified date
+- Preview where supported
+- Checksum comparison
+
+Generate safe unique filenames automatically.
+
+Do not silently overwrite files unless the user explicitly configured that behavior.
+
+## 13. Clipboard manager
+
+Implement a persistent file operation clipboard.
+
+Support:
+
+- Copy selection
+- Cut selection
+- Multiple clipboard items
+- Clipboard preview
+- Remove clipboard item
+- Clear clipboard
+- Paste into current folder
+- Paste into another tab
+- Paste into opposite panel
+- Clipboard history
+
+Clearly distinguish copy operations from move operations.
+
+Handle files that are moved, deleted or become inaccessible before pasting.
+
+Do not monitor unrelated system clipboard contents in the background.
+
+## 14. Recycle bin and recovery
+
+Create an application-managed recycle bin.
+
+Support:
+
+- Move files to recycle bin
+- Restore original location
+- Restore to another location
+- Permanently delete
+- Restore selected files
+- Empty recycle bin
+- Automatic expiration
+- Maximum recycle bin size
+
+Display:
+
+- Original filename
+- Original location
+- Deleted date
+- File size
+- Remaining retention period
+
+Retention options:
+
+- 7 days
+- 15 days
+- 30 days
+- 60 days
+- 90 days
+- Never automatically delete
+
+Use system trash APIs where applicable.
+
+For other files, implement a safe application-managed trash mechanism when storage permissions allow.
+
+Warn users when a storage provider does not support recoverable deletion.
+
+Do not claim recovery of permanently deleted files.
+
+## 15. Advanced global file search
+
+Implement a fast indexed search engine.
+
+Search by:
+
+- File name
+- Folder name
+- File extension
+- File type
+- File size
+- Modified date
+- Creation date where available
+- File content for supported text formats
+- Regular expression
+- Wildcard
+- Metadata
+- Exact phrase
+
+Provide search filters:
+
+- Current directory
+- Selected storage
+- All authorized storage
+- Include subfolders
+- Include hidden files
+- Minimum size
+- Maximum size
+- Date range
+- File category
+- Case sensitivity
+
+Support developer-friendly search syntax.
+
+Examples:
+
+    ext:php
+    ext:js size:>1MB
+    name:backup
+    type:video size:>500MB
+    modified:today
+    content:"mysqli_connect"
+    regex:^invoice_[0-9]+\.pdf$
+    folder:Projects ext:json
+
+Provide:
+
+- Search history
+- Saved searches
+- Search suggestions
+- Search result sorting
+- Batch actions on results
+- Export search results
+
+Use Room indexes and full-text search where appropriate.
+
+Keep indexing optional and battery-efficient.
+
+## 16. Storage analyzer
+
+Create a complete disk space analysis module inspired by TreeSize, WinDirStat and WizTree.
+
+Display:
+
+- Total storage capacity
+- Used storage
+- Free storage
+- Accessible storage usage
+- Largest folders
+- Largest files
+- File type distribution
+- Storage usage by directory
+- Recently created large files
+- Old unused files
+- Duplicate files
+- Archive files
+- APK files
+- Downloaded files
+
+Provide visualization modes:
+
+- Interactive treemap
+- Pie chart
+- Bar chart
+- Directory size tree
+- Largest file list
+- Extension summary
+
+Allow users to drill down from a storage overview into individual folders.
+
+Display actual calculated sizes and identify incomplete scans.
+
+Clearly distinguish accessible file usage from system-reported total device usage.
+
+Do not claim visibility into inaccessible application data.
+
+## 17. Storage cleanup assistant
+
+Identify potential cleanup opportunities:
+
+- Large downloaded files
+- Duplicate files
+- Old APK installers
+- Empty folders
+- Temporary files in accessible directories
+- Old archives
+- Unused backup files
+- Old screenshots
+- Screen recordings
+- Large videos
+- Recycle bin contents
+- Repeated document downloads
+
+Provide:
+
+- Estimated recoverable storage
+- File preview
+- Selective cleanup
+- Review before deletion
+- Move to recycle bin
+- Exclusion rules
+- Cleanup history
+
+Never automatically delete personal files.
+
+Do not implement fake RAM boosters, battery boosters or unsupported system cache cleaning.
+
+## 18. Duplicate file finder
+
+Implement multiple duplicate detection strategies:
+
+- Matching filenames
+- Matching file sizes
+- Matching extensions
+- Partial file hashing
+- Full SHA-256 hashing
+- Optional perceptual image hashing
+
+Use a staged algorithm:
+
+1. Group files by size.
+2. Compare partial hashes.
+3. Calculate full hashes for matching candidates.
+4. Identify exact duplicates.
+5. Separately classify visually similar images.
+
+Provide:
+
+- Duplicate groups
+- File previews
+- Original locations
+- File sizes
+- Potential storage savings
+- Keep newest
+- Keep oldest
+- Keep selected folder
+- Manual selection
+- Ignore duplicate group
+
+Never delete every copy of a duplicate group without explicit confirmation.
+
+## 19. Batch file renaming
+
+Create a professional batch rename utility.
+
+Support:
+
+- Add prefix
+- Add suffix
+- Find and replace
+- Regular expression replacement
+- Change case
+- Sequential numbering
+- Remove selected characters
+- Replace spaces
+- Change extension
+- Insert date
+- Insert folder name
+- Insert file metadata where available
+
+Example:
+
+    Before:
+    IMG_20261201_001.jpg
+    IMG_20261201_002.jpg
+
+    After:
+    Project_Photo_001.jpg
+    Project_Photo_002.jpg
+
+Provide:
+
+- Live preview
+- Conflict detection
+- Invalid filename detection
+- Undo history where possible
+- Save rename templates
+
+Never rename files until the user confirms the preview.
+
+## 20. Archive manager
+
+Support archive formats according to actual library capabilities:
+
+- ZIP
+- 7Z
+- TAR
+- GZIP
+- BZIP2
+- XZ
+- RAR extraction where supported
+- TAR.GZ
+- TAR.XZ
+
+Features:
+
+- Browse archive without full extraction
+- Open individual archive entries
+- Extract selected files
+- Extract all files
+- Create archives
+- Add files to supported archives
+- Remove entries where supported
+- Password-protected archives
+- AES-encrypted ZIP archives
+- Compression level selection
+- Archive integrity testing
+- Split archives where supported
+- Archive properties
+
+Implement protection against:
+
+- ZIP Slip and directory traversal
+- Malicious symbolic links
+- Decompression bombs
+- Excessive archive nesting
+- Unexpected file overwrites
+- Insufficient storage
+
+Do not extract untrusted archive entries outside the selected destination.
+
+## 21. Built-in image viewer
+
+Create a complete image gallery and viewer.
+
+Support formats according to device and library capabilities:
+
+- JPEG
+- PNG
+- WebP
+- GIF
+- BMP
+- HEIF
+- SVG with safe rendering
+- RAW previews where supported
+
+Features:
+
+- Full-screen image viewing
+- Pinch to zoom
+- Double-tap zoom
+- Swipe between images
+- Slideshow
+- Rotate
+- Flip
+- Image details
+- EXIF metadata
+- Histogram where supported
+- Share
+- Set as wallpaper
+- Delete
+- Rename
+- Favorite
+
+Provide optional basic image editing:
+
+- Crop
+- Resize
+- Compress
+- Convert supported formats
+- Remove EXIF metadata
+
+Preserve original images unless the user explicitly chooses to overwrite them.
+
+## 22. Built-in audio and video player
+
+Integrate Media3 for basic media playback.
+
+Support:
+
+- Audio playback
+- Video playback
+- Folder-based sequential playback
+- Background audio
+- Playback queue
+- Playback speed
+- Resume playback
+- Shuffle
+- Repeat
+- Subtitle selection
+- Picture-in-picture where supported
+
+Provide:
+
+- Play entire folder
+- Play selected files
+- Add to media queue
+- Open in Apex Media Player
+- Open with external player
+
+Use authorized content URI sharing.
+
+Do not require the complete Apex Media Player application to be installed.
+
+## 23. PDF and document viewer
+
+Implement built-in document viewing.
+
+Support:
+
+- PDF
+- TXT
+- Markdown
+- CSV
+- JSON
+- XML
+- HTML
+- Log files
+- Supported e-book formats
+
+PDF features:
+
+- Page navigation
+- Zoom
+- Page thumbnails
+- Search where text extraction is available
+- Page bookmarks
+- Resume reading position
+- Share
+- Print
+
+For DOCX, XLSX and PPTX:
+
+- Provide previews only where reliable libraries are available.
+- Otherwise offer Open With external compatible applications.
+
+Do not claim complete Microsoft Office editing compatibility unless implemented.
+
+## 24. Built-in source code editor
+
+Create a professional developer-oriented text and code editor.
+
+Support:
+
+- TXT
+- HTML
+- CSS
+- JavaScript
+- JSX
+- TypeScript
+- TSX
+- PHP
+- Python
+- Kotlin
+- Java
+- C
+- C++
+- C#
+- SQL
+- JSON
+- XML
+- YAML
+- TOML
+- INI
+- ENV
+- Markdown
+- Shell scripts
+- Dockerfiles
+- Gradle files
+- Git configuration files
+
+Editor features:
+
+- Syntax highlighting
+- Line numbers
+- Auto indentation
+- Bracket matching
+- Search and replace
+- Regular expression search
+- Multiple editor tabs
+- Undo and redo
+- Word wrap
+- Code folding where supported
+- Go to line
+- Text encoding selection
+- Line ending conversion
+- Font customization
+- Auto-save drafts
+- Unsaved changes warning
+- Read-only mode
+
+Support editor themes:
+
+- VS Code Dark
+- Monokai
+- Dracula
+- GitHub Dark
+- Tokyo Night
+- Nord
+- Matrix Green
+- Retro Terminal
+- Light Professional
+
+Use memory-efficient handling for large text files.
+
+Do not load multi-gigabyte log files completely into memory.
+
+## 25. Developer file utilities
+
+Create a dedicated developer toolbox.
+
+Include:
+
+### JSON tools
+
+- JSON formatter
+- JSON validator
+- JSON minifier
+- JSON tree viewer
+- JSON path search
+- JSON comparison
+
+### XML tools
+
+- XML formatter
+- XML validator
+- XML tree viewer
+- XML minifier
+
+Disable external entity resolution when parsing untrusted XML.
+
+### Text tools
+
+- Base64 encode/decode
+- URL encode/decode
+- HTML entity encode/decode
+- Text case conversion
+- Remove duplicate lines
+- Sort lines
+- Character and word count
+- Line ending conversion
+- Text encoding conversion
+
+### Hashing tools
+
+- MD5
+- SHA-1
+- SHA-256
+- SHA-512
+- CRC32
+- File integrity verification
+- Compare expected checksum
+
+Clearly identify MD5 and SHA-1 as legacy integrity checks rather than secure cryptographic choices.
+
+### Additional tools
+
+- UUID generator
+- Timestamp converter
+- Unix timestamp viewer
+- Hex viewer
+- Binary file inspector
+- MIME type detector
+- File signature detector
+- Extension mismatch detector
+- QR code generator
+- CSV viewer
+
+Keep all processing local.
+
+## 26. Hex editor and binary viewer
+
+Implement an advanced binary file viewer.
+
+Display:
+
+- Byte offsets
+- Hexadecimal values
+- ASCII representation
+- File size
+- Current selection
+- Selected byte count
+
+Provide:
+
+- Go to offset
+- Search hexadecimal pattern
+- Search ASCII text
+- Copy hexadecimal values
+- Copy selected bytes
+- Export selected bytes
+- File header inspection
+- Binary comparison
+
+Optional hex editing must include:
+
+- Explicit write mode
+- Original file backup
+- Modification preview
+- Undo support where feasible
+- Confirmation before saving
+
+Use paged or buffered file access for large binary files.
+
+## 27. File comparison
+
+Implement file comparison utilities.
+
+Support:
+
+- Text file comparison
+- Side-by-side differences
+- Inline differences
+- Binary comparison
+- Checksum comparison
+- File metadata comparison
+- Folder comparison
+
+Display:
+
+- Added lines
+- Removed lines
+- Modified lines
+- Matching lines
+- Different files
+- Missing files
+- Identical files
+
+Provide:
+
+- Ignore whitespace
+- Ignore case
+- Ignore line endings
+- Jump to next difference
+- Jump to previous difference
+- Export comparison report
+
+Allow users to copy selected changes between editable text files.
+
+## 28. Folder comparison and synchronization
+
+Create a directory synchronization engine.
+
+Support:
+
+- Local to local
+- Local to SD card
+- Local to USB storage
+- Local to authorized network storage
+- Network storage to local
+
+Synchronization modes:
+
+- One-way copy
+- Update destination
+- Two-way synchronization
+- Mirror source to destination
+- Copy missing files only
+- Copy newer files only
+- Backup mode
+
+Comparison methods:
+
+- Filename
+- File size
+- Modified timestamp
+- Checksum
+
+Provide:
+
+- Dry-run preview
+- Conflict resolution
+- Synchronization report
+- Exclusion patterns
+- Include patterns
+- Saved synchronization profiles
+- Scheduled synchronization where supported
+- Wi-Fi-only execution
+- Charging-only execution
+
+Mirror mode must clearly identify destination files that would be deleted.
+
+Require explicit confirmation before destructive synchronization.
+
+## 29. Network file explorer
+
+Support authorized remote file systems.
+
+Implement:
+
+- SMB2/SMB3
+- SFTP
+- WebDAV
+- FTP/FTPS where appropriate
+- Authorized HTTP/HTTPS file sources
+
+Network features:
+
+- Add server
+- Edit server
+- Delete server
+- Test connection
+- Save credentials securely
+- Browse remote folders
+- Download files
+- Upload files
+- Rename remote files
+- Create remote directories
+- Delete authorized remote files
+- Stream supported media
+- Resume interrupted transfers where supported
+
+Allow configuration of:
+
+- Server address
+- Port
+- Username
+- Password
+- SSH private key
+- Domain
+- Remote root directory
+- Connection timeout
+
+Prefer SFTP, FTPS, HTTPS and secure SMB configurations.
+
+Warn users when a connection uses an unencrypted protocol.
+
+Validate TLS certificates and SSH host keys.
+
+Never silently disable certificate or host-key verification.
+
+## 30. Wireless file transfer
+
+Create a local network file transfer module.
+
+Features:
+
+- Phone-to-PC file transfer
+- PC-to-phone file transfer
+- Phone-to-phone transfer
+- QR code connection
+- Local browser-based file manager
+- Upload and download
+- Multiple file selection
+- Transfer progress
+- Temporary sharing links
+
+Provide a user-controlled local file server.
+
+Security requirements:
+
+- Disabled by default
+- Explicit start and stop controls
+- Temporary authentication token
+- Optional password
+- Restricted shared directory
+- Session expiration
+- Connected client list
+- Connection approval
+- Automatic shutdown after inactivity
+- No public internet exposure by default
+
+Use HTTPS where practical.
+
+Clearly warn when local transfers are not encrypted.
+
+Do not expose the entire device storage automatically.
+
+## 31. Cloud storage integration
+
+Design optional provider adapters for:
+
+- Google Drive
+- Microsoft OneDrive
+- Dropbox
+- Nextcloud
+- Compatible WebDAV storage
+- S3-compatible object storage
+
+Support:
+
+- OAuth authentication where required
+- Browse files
+- Upload
+- Download
+- Rename
+- Create folders
+- Delete authorized files
+- Offline file caching
+- Favorites
+- Transfer queue
+- Account switching
+
+Keep cloud integrations optional.
+
+Use official APIs and approved authentication methods.
+
+Do not embed confidential OAuth client secrets in the APK.
+
+Do not require cloud storage for local file management.
+
+## 32. Secure encrypted file vault
+
+Create a private file vault.
+
+Support:
+
+- PIN protection
+- Password protection
+- Biometric authentication
+- Automatic lock
+- Encrypted filenames and metadata where practical
+- Encrypted file storage
+- Import files
+- Export files
+- Secure file preview
+- Secure folders
+- Encrypted backups
+
+Use:
+
+- AES-256-GCM authenticated encryption
+- Unique nonces
+- Android Keystore-backed key protection
+- Established password-based key derivation
+- Secure temporary file handling
+- Versioned encrypted file format
+
+Implement streaming encryption for large files.
+
+Never store encryption keys in plaintext.
+
+Prevent decrypted temporary files from being exposed through thumbnails, logs or public caches.
+
+Before deleting original files after vault import, verify that encryption and decryption are successful and obtain user confirmation.
+
+Explain that secure physical erasure cannot be guaranteed on flash storage.
+
+Provide a documented recovery strategy for encrypted backups.
+
+## 33. File properties and metadata inspector
+
+Create a detailed file information screen.
+
+Display:
+
+- File name
+- Extension
+- MIME type
+- File signature
+- File size
+- Location
+- Content URI
+- Creation date where available
+- Modified date
+- Read/write capability
+- Hidden status
+- Owner and permission details where available
+- MD5 checksum
+- SHA-256 checksum
+
+For media files, display:
+
+- Resolution
+- Duration
+- Codec
+- Bitrate
+- Frame rate
+- EXIF information
+- Camera information where available
+
+For archives, display:
+
+- Compressed size
+- Uncompressed size
+- Compression ratio
+- Number of entries
+- Encryption status
+
+For APK files, display available package metadata.
+
+Do not fabricate inaccessible metadata.
+
+## 34. APK and application package manager
+
+Create an APK management module.
+
+Support:
+
+- Find APK files
+- View APK information
+- Package name
+- Application label
+- Version name
+- Version code
+- Minimum SDK
+- Target SDK
+- Requested permissions
+- Signing certificate fingerprints
+- File checksum
+- Application icon
+- Share APK
+- Rename APK
+- Move APK
+- Delete APK
+
+Optional features:
+
+- Inspect installed applications where package visibility permits.
+- Export accessible application APKs.
+- Handle split APK packages appropriately.
+- Open system application information.
+- Launch authorized package installation flows.
+
+Do not bypass Android installation confirmation.
+
+Do not silently install or uninstall applications.
+
+Evaluate Google Play requirements for package visibility and installation permissions.
+
+Do not claim the ability to back up private application data.
+
+## 35. Developer workspace manager
+
+Create dedicated workspaces for software development projects.
+
+Allow users to configure workspace categories:
+
+- React Native
+- React JS
+- PHP
+- Python
+- Android
+- Web Development
+- Database
+- Server Configuration
+- Documentation
+
+Example:
+
+    Projects/
+    ├── AttendanceApp/
+    ├── PHP-Backend/
+    ├── React-Dashboard/
+    ├── Android-Native/
+    └── Database-Backups/
+
+Automatically recognize project indicators where accessible:
+
+- package.json
+- composer.json
+- requirements.txt
+- pyproject.toml
+- build.gradle
+- settings.gradle
+- AndroidManifest.xml
+- Dockerfile
+- docker-compose.yml
+- .git
+- .env
+- README.md
+
+Display:
+
+- Project type
+- Project location
+- Project size
+- File count
+- Last modified date
+- Recently edited files
+- Favorite project files
+
+Provide project-specific actions:
+
+- Open project folder
+- Search project source
+- Edit configuration
+- View README
+- Compare source files
+- Create project archive
+- Export project structure
+- Copy relative path
+
+Highlight potentially large development directories:
+
+- node_modules
+- .gradle
+- build
+- dist
+- .next
+- .cache
+- __pycache__
+- .venv
+- vendor
+
+Do not automatically delete development directories.
+
+Allow optional exclusions when creating project backups.
+
+## 36. Directory tree generator
+
+Implement a directory structure export utility.
+
+Example:
+
+    ApexProject/
+    ├── app/
+    │   ├── src/
+    │   └── build.gradle.kts
+    ├── core/
+    ├── feature/
+    ├── docs/
+    └── README.md
+
+Options:
+
+- Include files
+- Include folders only
+- Maximum depth
+- Include hidden files
+- Include file sizes
+- Include extensions
+- Exclude directories
+- Ignore generated build folders
+- Apply .gitignore patterns where appropriate
+
+Export formats:
+
+- Plain text
+- Markdown
+- JSON
+- CSV
+- HTML
+
+Provide one-click copy.
+
+Allow users to share project structures with development tools without exposing file contents.
+
+## 37. Terminal-inspired interface
+
+Create an optional terminal-style file explorer.
+
+Support application-defined file management commands:
+
+    ls
+    cd Documents
+    pwd
+    tree
+    mkdir Projects
+    touch notes.txt
+    cp report.pdf Backup/
+    mv notes.txt Documents/
+    find *.php
+    du
+    df
+    cat README.md
+    head server.log
+    tail server.log
+    sha256 report.pdf
+    clear
+    help
+
+Implement these commands through the application's authorized file management APIs.
+
+Provide:
+
+- Command history
+- Command suggestions
+- Auto-completion
+- Path completion
+- Command output
+- Copy output
+- Configurable terminal font
+- Terminal color schemes
+
+Clearly distinguish this interface from a full Linux shell.
+
+Do not execute arbitrary downloaded scripts automatically.
+
+Do not provide unauthorized access to Android system directories.
+
+Require confirmation for destructive commands.
+
+## 38. Smart file organization
+
+Create a configurable file organization engine.
+
+Example rules:
+
+- Move PDF files from Downloads to Documents/PDF.
+- Move APK files to APK/Installers.
+- Move screenshots into monthly folders.
+- Move ZIP files into Archives.
+- Organize photos by year and month.
+- Organize videos by file size.
+- Organize source files by extension.
+- Rename downloaded invoices using a selected template.
+
+Rule conditions:
+
+- Filename
+- Extension
+- MIME type
+- File size
+- Modified date
+- Source directory
+- Regular expression
+- Metadata
+
+Rule actions:
+
+- Move
+- Copy
+- Rename
+- Create destination folder
+- Add tag
+- Add to favorites
+- Notify user
+
+Provide:
+
+- Rule builder
+- Rule preview
+- Dry-run execution
+- Rule priority
+- Manual execution
+- Scheduled execution where supported
+- Operation history
+- Conflict resolution
+
+Never automatically delete files as part of default organization rules.
+
+## 39. File tags and favorites
+
+Allow users to assign custom tags.
+
+Example tags:
+
+- Important
+- Work
+- Personal
+- Client
+- Invoice
+- Backup
+- Source Code
+- Pending
+- Completed
+- Confidential
+
+Support:
+
+- Multiple tags per file
+- Custom tag colors
+- Tag-based search
+- Tag-based collections
+- Favorite files
+- Favorite folders
+- Pinned locations
+- Recently accessed files
+
+Store tags locally without modifying original files.
+
+Handle renamed and moved files using stable identifiers where available.
+
+## 40. Backup manager
+
+Create a file and folder backup module.
+
+Support:
+
+- Selected files
+- Selected directories
+- Project backups
+- Document backups
+- Photo backups
+- Music backups
+- Application settings backups
+
+Backup destinations:
+
+- Internal storage
+- SD card
+- USB storage
+- Network storage
+- Optional cloud storage
+
+Backup modes:
+
+- Full backup
+- Incremental backup
+- Timestamped archive
+- Encrypted backup
+- Folder synchronization
+
+Provide:
+
+- Backup profiles
+- Exclusion rules
+- Scheduled backups where supported
+- Backup verification
+- Restore preview
+- Selective restore
+- Backup history
+- Retention configuration
+
+Never overwrite the only existing backup without explicit authorization.
+
+## 41. File activity history
+
+Maintain an optional local file operation history.
+
+Track operations performed through Apex File Explorer:
+
+- Files opened
+- Files copied
+- Files moved
+- Files renamed
+- Files deleted
+- Files restored
+- Archives created
+- Archives extracted
+- Network transfers
+- Backup operations
+
+Display:
+
+- Operation type
+- Source
+- Destination
+- Date and time
+- File count
+- Data size
+- Operation result
+
+Provide:
+
+- Search history
+- Filter history
+- Export history
+- Clear history
+- Disable history
+- Private browsing session
+
+Do not claim to monitor all file activity performed by other Android applications.
+
+Exclude secure vault filenames and sensitive data from ordinary history.
+
+## 42. Theme engine
+
+Create a centralized theme management system.
+
+Include at least 20 built-in themes:
+
+1. Midnight AMOLED
+2. Cyberpunk Blue
+3. Matrix Green
+4. Kali-inspired Dark
+5. VS Code Dark
+6. Dracula
+7. Nord
+8. Tokyo Night
+9. GitHub Dark
+10. Retro Amber Terminal
+11. Midnight Commander
+12. Windows Explorer Classic
+13. Professional Navy
+14. Glassmorphism
+15. Royal Gold
+16. Neon Purple
+17. Monochrome
+18. Ocean Blue
+19. Minimal White
+20. Futuristic HUD
+
+Allow customization of:
+
+- Background color
+- Surface color
+- Accent color
+- Text color
+- Folder colors
+- File type colors
+- Selection color
+- Toolbar appearance
+- Navigation bar
+- Icon pack
+- Typography
+- Terminal font
+
+Support light, dark, AMOLED and Android dynamic color themes.
+
+## 43. Wallpaper and interface studio
+
+Allow users to personalize the file explorer using:
+
+- Full-screen background images
+- Gallery photos
+- Abstract gradients
+- Cyberpunk wallpapers
+- Circuit board patterns
+- Matrix-inspired animations
+- Terminal backgrounds
+- Custom textures
+
+Provide:
+
+- Crop
+- Zoom
+- Rotate
+- Blur
+- Brightness
+- Contrast
+- Opacity
+- Dark overlay
+- Gradient overlay
+- Live preview
+
+Allow separate backgrounds for:
+
+- Dashboard
+- File explorer
+- Dual-pane mode
+- Terminal mode
+- Code editor
+- Storage analyzer
+
+Maintain readable text contrast.
+
+Disable unnecessary animations during intensive file operations.
+
+## 44. Custom file icons and folder appearance
+
+Create a file icon customization engine.
+
+Provide distinct icons for:
+
+- Folders
+- Images
+- Videos
+- Audio
+- PDF
+- Documents
+- Archives
+- APK
+- JavaScript
+- TypeScript
+- PHP
+- Python
+- Kotlin
+- Java
+- SQL
+- JSON
+- XML
+- YAML
+- HTML
+- CSS
+- Docker
+- Git
+- Configuration files
+
+Allow users to:
+
+- Assign custom folder colors
+- Assign folder icons
+- Assign project icons
+- Import compatible icon packs
+- Configure file extension colors
+- Restore default icons
+
+Include developer-inspired icon themes.
+
+## 45. Quick actions and gestures
+
+Support configurable gestures:
+
+- Swipe right on file to copy
+- Swipe left on file to move
+- Long press to select
+- Double tap to open
+- Pinch to change grid size
+- Swipe between tabs
+- Swipe down to refresh
+- Drag files between panels
+- Swipe from edge for navigation where compatible with Android gestures
+
+Allow users to configure quick action menus.
+
+Support external keyboard shortcuts:
+
+- Ctrl+C: Copy
+- Ctrl+X: Cut
+- Ctrl+V: Paste
+- Ctrl+A: Select all
+- Ctrl+F: Search
+- Ctrl+T: New tab
+- Ctrl+W: Close tab
+- F2: Rename
+- Delete: Delete with confirmation
+- Alt+Left: Back
+- Alt+Right: Forward
+
+Respect Android accessibility and system navigation behavior.
+
+## 46. Home screen widgets and shortcuts
+
+Create Android widgets for:
+
+- Storage usage
+- Recent files
+- Favorite folders
+- Downloads
+- Developer projects
+- Quick file search
+- Network locations
+- Backup status
+- Large files
+- Active transfers
+
+Support pinned Android shortcuts for selected authorized folders.
+
+Provide deep links for:
+
+- Open folder
+- Open file category
+- Open project
+- Open storage analyzer
+- Open secure vault
+- Open transfer manager
+
+Require authentication before opening protected locations.
+
+## 47. Security and privacy
+
+Implement:
+
+- Optional application PIN
+- Biometric authentication
+- Secure vault authentication
+- Automatic application lock
+- Private browsing mode
+- Hidden file preferences
+- Screenshot protection for sensitive screens
+- Secure credential storage
+- Safe content URI sharing
+- Temporary access grants
+- Secure temporary files
+- Sensitive log redaction
+
+Prevent:
+
+- Directory traversal
+- Unauthorized file access
+- Malicious archive extraction
+- Accidental file overwrites
+- Credential leakage
+- Unsafe symbolic link traversal
+- Untrusted HTML script execution
+- Unsafe external intent handling
+
+Do not automatically execute APKs, scripts or downloaded binaries.
+
+Treat file contents, metadata and remote server responses as untrusted input.
+
+No telemetry or analytics uploads by default.
+
+## 48. Performance optimization
+
+Optimize for devices containing hundreds of thousands of accessible files.
+
+Implement:
+
+- Lazy file loading
+- Paginated directory listings
+- Incremental indexing
+- Thumbnail caching
+- Efficient folder size calculation
+- Buffered file transfers
+- Streaming file hashing
+- Background metadata extraction
+- Cancellation-aware scanning
+- Memory-efficient archive browsing
+- Virtualized file lists
+- Bounded transfer concurrency
+
+Do not calculate every folder's recursive size during initial directory rendering.
+
+Provide performance modes:
+
+- Maximum performance
+- Balanced
+- Battery saver
+- Low-memory mode
+
+Display actual scan progress.
+
+Allow users to cancel long-running operations.
+
+## 49. Local database schema
+
+Design a normalized Room SQLite database.
+
+Include entities:
+
+- storage_locations
+- authorized_directories
+- indexed_files
+- indexed_folders
+- file_metadata
+- favorite_files
+- favorite_folders
+- file_tags
+- file_tag_mappings
+- recent_files
+- recent_locations
+- explorer_tabs
+- explorer_sessions
+- folder_preferences
+- clipboard_items
+- file_operations
+- file_operation_items
+- transfer_queue
+- transfer_history
+- recycle_bin_items
+- duplicate_scan_sessions
+- duplicate_groups
+- duplicate_group_items
+- storage_scan_sessions
+- storage_scan_results
+- saved_searches
+- rename_templates
+- organization_rules
+- organization_rule_conditions
+- organization_history
+- network_connections
+- cloud_accounts
+- synchronization_profiles
+- synchronization_history
+- backup_profiles
+- backup_history
+- vault_items
+- vault_folders
+- developer_workspaces
+- workspace_favorites
+- editor_sessions
+- file_bookmarks
+- custom_themes
+- custom_folder_icons
+- wallpaper_assets
+- application_settings
+- diagnostic_logs
+
+Use appropriate indexes, foreign keys and unique constraints.
+
+Keep the actual filesystem or storage provider authoritative.
+
+The database should store indexes, preferences and metadata rather than unnecessary copies of file contents.
+
+## 50. Core application architecture
+
+Implement centralized components:
+
+- StorageAccessManager
+- FileSystemProvider
+- LocalFileSystemProvider
+- DocumentFileSystemProvider
+- NetworkFileSystemProvider
+- ArchiveFileSystemProvider
+- VaultFileSystemProvider
+- FileOperationManager
+- FileTransferManager
+- FileConflictResolver
+- FileClipboardManager
+- FileIndexingEngine
+- FileSearchEngine
+- StorageAnalyzer
+- DuplicateDetectionEngine
+- ArchiveManager
+- RecycleBinManager
+- FileMetadataManager
+- FolderSynchronizationEngine
+- BackupManager
+- SecureVaultManager
+- DeveloperWorkspaceManager
+- FileOrganizationEngine
+- ThemeManager
+
+Define a common file provider interface.
+
+Example operations:
+
+    listChildren()
+    getMetadata()
+    openReadStream()
+    openWriteStream()
+    createFile()
+    createDirectory()
+    rename()
+    delete()
+    copy()
+    move()
+    getCapabilities()
+
+Each provider must expose its actual capabilities.
+
+Do not assume that local files, network files, archives and cloud files support identical operations.
+
+## 51. Application screens
+
+Implement:
+
+1. Splash screen
+2. Onboarding
+3. Permission setup
+4. Home dashboard
+5. File explorer
+6. Multi-tab explorer
+7. Dual-pane explorer
+8. Folder tree
+9. File properties
+10. File selection
+11. File operation confirmation
+12. File conflict resolver
+13. Clipboard manager
+14. Transfer manager
+15. Transfer history
+16. Global search
+17. Advanced search filters
+18. Saved searches
+19. Storage analyzer
+20. Storage treemap
+21. Largest files
+22. Largest folders
+23. Duplicate finder
+24. Storage cleanup
+25. Recycle bin
+26. Batch rename
+27. Archive explorer
+28. Archive creation
+29. Archive extraction
+30. Image viewer
+31. Audio player
+32. Video player
+33. PDF viewer
+34. Document viewer
+35. Source code editor
+36. Hex viewer
+37. JSON tools
+38. XML tools
+39. Developer utilities
+40. File comparison
+41. Folder comparison
+42. Synchronization manager
+43. Network connections
+44. Remote file explorer
+45. Wireless file transfer
+46. Cloud storage accounts
+47. Secure vault
+48. Vault authentication
+49. APK manager
+50. APK details
+51. Developer workspaces
+52. Project details
+53. Directory tree generator
+54. Terminal interface
+55. File organization rules
+56. Favorites
+57. File tags
+58. Recent files
+59. Backup manager
+60. Backup restoration
+61. File activity history
+62. Theme gallery
+63. Theme designer
+64. Wallpaper studio
+65. Icon customization
+66. Gesture settings
+67. Widget settings
+68. Privacy settings
+69. Permission manager
+70. Diagnostics
+71. General settings
+72. About application
+
+## 52. UI/UX design system
+
+Create a premium developer-oriented dark interface.
+
+Suggested default palette:
+
+- Background: #080C14
+- Surface: #0F172A
+- Elevated Surface: #1E293B
+- Primary: #00D9FF
+- Secondary: #7C3AED
+- Terminal Accent: #00FF41
+- Folder Accent: #F59E0B
+- Success: #22C55E
+- Error: #EF4444
+- Primary Text: #F8FAFC
+- Secondary Text: #94A3B8
+
+Typography:
+
+- Inter for general interface
+- JetBrains Mono for developer tools
+- Fira Code for code editor where supported
+- Roboto Mono for terminal mode
+
+Use:
+
+- Smooth transitions
+- Subtle animations
+- Edge-to-edge layouts
+- Configurable information density
+- Professional storage charts
+- Modern iconography
+- Accessible contrast
+- TalkBack support
+- Responsive tablet layouts
+- Foldable device support
+- External keyboard support
+- Reduced-motion settings
+
+Prioritize usability and fast navigation over excessive decorative animations.
+
+## 53. Project folder structure
+
+Use a scalable modular architecture.
+
+    ApexFileExplorer/
+    ├── app/
+    ├── core/
+    │   ├── common/
+    │   ├── database/
+    │   ├── datastore/
+    │   ├── filesystem/
+    │   ├── storage/
+    │   ├── permissions/
+    │   ├── security/
+    │   ├── encryption/
+    │   ├── network/
+    │   ├── designsystem/
+    │   └── testing/
+    ├── providers/
+    │   ├── local/
+    │   ├── saf/
+    │   ├── mediastore/
+    │   ├── archive/
+    │   ├── smb/
+    │   ├── sftp/
+    │   ├── webdav/
+    │   ├── cloud/
+    │   └── vault/
+    ├── engine/
+    │   ├── fileoperations/
+    │   ├── transfer/
+    │   ├── indexing/
+    │   ├── search/
+    │   ├── storageanalysis/
+    │   ├── duplicates/
+    │   ├── compression/
+    │   ├── synchronization/
+    │   ├── organization/
+    │   └── backup/
+    ├── feature/
+    │   ├── onboarding/
+    │   ├── dashboard/
+    │   ├── explorer/
+    │   ├── dualpane/
+    │   ├── tabs/
+    │   ├── search/
+    │   ├── clipboard/
+    │   ├── transfers/
+    │   ├── recyclebin/
+    │   ├── storageanalyzer/
+    │   ├── duplicates/
+    │   ├── cleanup/
+    │   ├── batchrename/
+    │   ├── archives/
+    │   ├── imageviewer/
+    │   ├── mediaplayer/
+    │   ├── documentviewer/
+    │   ├── codeeditor/
+    │   ├── hexviewer/
+    │   ├── developertools/
+    │   ├── comparison/
+    │   ├── synchronization/
+    │   ├── networkstorage/
+    │   ├── wirelesssharing/
+    │   ├── cloudstorage/
+    │   ├── securevault/
+    │   ├── apkmanager/
+    │   ├── workspaces/
+    │   ├── terminal/
+    │   ├── organization/
+    │   ├── favorites/
+    │   ├── backup/
+    │   ├── themes/
+    │   └── settings/
+    ├── services/
+    ├── widgets/
+    ├── build-logic/
+    ├── gradle/
+    └── docs/
+
+Keep filesystem operations independent from Compose UI components.
+
+## 54. Error handling and diagnostics
+
+Handle:
+
+- Permission denied
+- Storage access revoked
+- File not found
+- Directory not found
+- Read-only storage
+- Insufficient storage
+- Invalid filename
+- File conflict
+- File currently in use
+- Unsupported operation
+- Corrupted archive
+- Invalid archive password
+- Network timeout
+- Authentication failure
+- Invalid server certificate
+- Interrupted file transfer
+- SD card removal
+- USB device removal
+- Encryption failure
+- Database migration failure
+- Application process recreation
+
+Provide a diagnostics screen showing:
+
+- Android version
+- Storage access mode
+- Authorized directories
+- Available storage providers
+- Provider capabilities
+- Active operations
+- Indexing status
+- Database version
+- Application cache size
+- Sanitized error logs
+
+Allow users to export diagnostics without exposing private filenames, credentials or file contents by default.
+
+## 55. Integration with Apex application ecosystem
+
+Provide documented Android intents, deep links and secure content URI sharing for optional integration with:
+
+- Apex Launcher
+- Apex Media Player
+- Apex Secure Browser
+- Apex Mail
+- Apex Dialer
+- Future Apex developer applications
+
+Examples:
+
+- Open downloaded browser files in Apex File Explorer.
+- Play complete music or video folders in Apex Media Player.
+- Attach selected documents to Apex Mail.
+- Open developer workspaces from Apex Launcher.
+- Share files through supported Android sharing mechanisms.
+
+Do not require other Apex applications to be installed.
+
+Validate all incoming intents and restrict access to authorized files.
+
+## 56. Testing requirements
+
+Create automated and manual tests for:
+
+- File creation
+- Folder creation
+- File copy
+- File move
+- Rename
+- Delete
+- Recycle bin restoration
+- Recursive operations
+- Multi-file selection
+- Multi-tab navigation
+- Dual-pane navigation
+- Storage permission handling
+- File conflict resolution
+- Interrupted transfers
+- Large file transfers
+- Natural sorting
+- File search
+- Storage analysis
+- Duplicate detection
+- Batch rename
+- Archive compression
+- Archive extraction
+- Malicious archive handling
+- Code editing
+- Binary file viewing
+- File comparison
+- Folder synchronization
+- SMB connections
+- SFTP connections
+- WebDAV connections
+- Wireless transfers
+- Vault encryption
+- Vault restoration
+- Backup verification
+- SD card removal
+- USB storage removal
+- Database migrations
+- Process recreation
+- Accessibility
+
+Test on physical Android devices from multiple manufacturers.
+
+Include test cases for low-storage conditions and unexpected application termination.
+
+## 57. Development phases
+
+### Phase 1 – Core file explorer
+
+- Android Studio project
+- Storage permissions
+- File provider architecture
+- Internal storage navigation
+- Folder creation
+- File creation
+- Copy
+- Move
+- Rename
+- Delete
+- File properties
+- Basic dashboard
+
+### Phase 2 – Professional file management
+
+- Multi-tab explorer
+- Dual-pane explorer
+- Clipboard
+- Transfer manager
+- Conflict resolution
+- Recycle bin
+- Favorites
+- Advanced search
+- Batch rename
+
+### Phase 3 – Storage management
+
+- Storage analyzer
+- Folder size calculation
+- Interactive treemap
+- Large file finder
+- Duplicate detection
+- Cleanup assistant
+
+### Phase 4 – Archive and file viewers
+
+- Archive manager
+- Image viewer
+- PDF viewer
+- Audio player
+- Video player
+- Document viewer
+
+### Phase 5 – Developer edition
+
+- Source code editor
+- JSON tools
+- XML tools
+- Hex viewer
+- Checksum tools
+- File comparison
+- Developer workspaces
+- Directory tree generator
+- Terminal interface
+
+### Phase 6 – Network storage
+
+- SMB
+- SFTP
+- WebDAV
+- Wireless file sharing
+- Optional cloud integration
+- Remote file transfers
+
+### Phase 7 – Security and automation
+
+- Encrypted file vault
+- Backup manager
+- Folder synchronization
+- Smart file organization
+- Scheduled operations
+- File activity history
+
+### Phase 8 – Personalization
+
+- Theme engine
+- Wallpaper studio
+- Custom icons
+- Widgets
+- Keyboard shortcuts
+- Gesture customization
+- Apex application integration
+
+### Phase 9 – Production release
+
+- Physical device testing
+- Security audit
+- Performance optimization
+- Battery optimization
+- Storage permission review
+- Google Play policy review
+- Open-source license review
+- Privacy policy
+- Data Safety documentation
+- Signed APK
+- Android App Bundle
+
+## 58. Mandatory development instructions
+
+1. Build a real functional Android file explorer.
+2. Do not generate only mock interfaces.
+3. Generate complete, compilable Kotlin source code.
+4. Prioritize safe and reliable file operations.
+5. Respect Android storage restrictions.
+6. Never bypass scoped storage.
+7. Never silently overwrite personal files.
+8. Never delete source files before verifying destination copies.
+9. Require confirmation for destructive operations.
+10. Implement cancellation and error recovery.
+11. Use streaming operations for large files.
+12. Do not load entire large files into memory.
+13. Keep core functionality offline.
+14. Do not include advertisements.
+15. Avoid unnecessary paid services.
+16. Encrypt sensitive credentials.
+17. Use established cryptographic libraries.
+18. Protect against malicious archives.
+19. Validate external intents and content URIs.
+20. Implement proper loading, empty and error states.
+21. Build and test after every development phase.
+22. Preserve existing functionality during subsequent phases.
+23. Do not fabricate filesystem capabilities.
+24. Do not claim access to restricted Android directories.
+25. Do not use hidden APIs or unauthorized root techniques.
+26. Respect all third-party library licenses.
+27. Document unsupported operations and Android limitations.
+28. Optimize for large storage volumes and low-memory devices.
+
+## 59. Expected deliverables
+
+Generate:
+
+- Complete Android Studio project
+- Kotlin source code
+- Jetpack Compose screens
+- File provider architecture
+- Storage permission manager
+- File operation engine
+- Multi-tab file explorer
+- Dual-pane file explorer
+- Transfer manager
+- Clipboard manager
+- Recycle bin
+- Storage analyzer
+- Duplicate file finder
+- Batch rename utility
+- Archive manager
+- Built-in file viewers
+- Source code editor
+- Developer toolbox
+- Terminal interface
+- Network storage integration
+- Wireless transfer server
+- Secure encrypted vault
+- Backup manager
+- Synchronization engine
+- File organization engine
+- Theme engine
+- Android widgets
+- Room database
+- Unit tests
+- Integration tests
+- Compose UI tests
+- Android manifest
+- Gradle configuration
+- R8/ProGuard configuration
+- README.md
+- Architecture documentation
+- Database documentation
+- File provider documentation
+- Security documentation
+- Permission documentation
+- Open-source license notices
+- Privacy policy draft
+- Build and deployment instructions
+
+Before implementation, generate:
+
+1. Complete system architecture.
+2. File provider abstraction design.
+3. Module dependency diagram.
+4. Database ER diagram.
+5. Android storage permission matrix.
+6. File operation lifecycle diagram.
+7. Transfer queue state machine.
+8. File conflict resolution workflow.
+9. Safe copy and move algorithm.
+10. Storage scanning algorithm.
+11. Duplicate detection algorithm.
+12. Archive security architecture.
+13. Vault encryption architecture.
+14. Network authentication architecture.
+15. Folder synchronization workflow.
+16. Screen navigation map.
+17. Performance optimization strategy.
+18. Security threat model.
+19. Development roadmap.
+20. Acceptance criteria for every phase.
+
+Then implement the application systematically, beginning with reliable file operations and storage access before introducing advanced developer tools, networking and personalization.
+
+The final application must be a complete, secure, professional Android file management system suitable for everyday users, software developers, IT professionals and advanced Android users.

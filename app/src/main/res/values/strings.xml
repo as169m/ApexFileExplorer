@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Apex Files</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_explorer">Explorer</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_storage">Storage</string>
+    <string name="nav_tools">Tools</string>
+    <string name="onboarding_welcome_title">Apex File Explorer</string>
+    <string name="onboarding_welcome_subtitle">Precision file management, storage analytics, encrypted vault, and developer tools — completely offline.</string>
+    <string name="storage_access_title">Storage Access</string>
+    <string name="error_permission_denied">Storage permission is required to access this directory.</string>
+    <string name="error_invalid_filename">Filename contains invalid characters or is empty.</string>
+    <string name="vault_warning_flash">Note: Secure physical erasure of deleted original files cannot be guaranteed on flash storage.</string>
+</resources>
